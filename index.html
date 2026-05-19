@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melina | Fisioterapia Neonatal & Terapia Intensiva</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+    :root {
+        --verde: #0b6b2f;
+        --verde2: #16a34a;
+        --verde-leve: rgba(22, 163, 74, 0.08);
+        --verde-firme: rgba(11, 107, 47, 0.12);
+        --fundo: #f8fafc;
+        --card: #ffffff;
+        --texto-principal: #0f172a;
+        --texto-secundario: #475569;
+        --cinza-frio: #94a3b8;
+        --borda: #f1f5f9;
+        --sombra-sutil: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--fundo);
+        color: var(--texto-principal);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* LAYOUT ESTRUTURAL */
+    .app-container {
+        display: flex;
+        min-height: 100vh;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* BARRA LATERAL FIXA (PERFIL) */
+    .sidebar {
+        width: 360px;
+        background: var(--card);
+        border-right: 1px solid var(--borda);
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        height: 100vh;
+        z-index: 10;
+        overflow-y: auto;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    .main-content {
+        flex: 1;
+        margin-left: 360px;
+        padding: 60px 80px;
+    }
+
+    /* COMPONENTES DO PERFIL (SIDEBAR) */
+    .profile-header {
+        text-align: center;
+    }
+
+    /* ESPAÇO NA PROPORÇÃO 2:3 IDEAL PARA A SUA FOTO VERTICAL */
+    .avatar-wrapper {
+        width: 100%;
+        aspect-ratio: 2 / 3; /* Encaixe perfeito para fotos em pé */
+        margin: 0 auto 20px auto;
+        border-radius: 20px;
+        padding: 4px;
+        background: linear-gradient(135deg, var(--verde), var(--verde2));
+        box-shadow: 0 8px 16px rgba(11, 107, 47, 0.1);
+        overflow: hidden;
+    }
+
+    .avatar-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 16px;
+        background: #fff;
+    }
+
+    .profile-header h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 6px;
+    }
+
+    .tag-instituicao {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--verde);
+        background: var(--verde-leve);
+        padding: 4px 12px;
+        border-radius: 99px;
+        display: inline-block;
+        margin-bottom: 14px;
+    }
+
+    .profile-header p {
+        font-size: 0.95rem;
+        color: var(--texto-secundario);
+    }
+
+    /* CONTATOS DA SIDEBAR */
+    .sidebar-contacts {
+        border-top: 1px solid var(--borda);
+        padding-top: 24px;
+        margin-top: 24px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.9rem;
+        color: var(--texto-secundario);
+        text-decoration: none;
+        transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-item:hover {
+        color: var(--verde);
+        transform: translateX(4px);
+    }
+
+    .contact-item .icon {
+        width: 34px;
+        height: 34px;
+        background: var(--verde-leve);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: var(--verde);
+        transition: background-color 0.2s ease;
+    }
+
+    .contact-item:hover .icon {
+        background: var(--verde-firme);
+    }
+
+    /* CONTEÚDO PRINCIPAL - BLOCOS */
+    .hero-section {
+        margin-bottom: 45px;
+    }
+
+    .hero-section h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+        margin-bottom: 16px;
+        color: var(--texto-principal);
+    }
+
+    .hero-section p {
+        font-size: 1.15rem;
+        color: var(--texto-secundario);
+        max-width: 700px;
+    }
+
+    /* SEÇÕES DO CONTEÚDO */
+    .content-section {
+        margin-bottom: 50px;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--verde);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-title::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--verde-leve);
+    }
+
+    /* CARDS PREMIUM */
+    .premium-card {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-left: 4px solid var(--verde);
+        border-radius: 6px 20px 20px 6px;
+        padding: 30px;
+        box-shadow: var(--sombra-sutil);
+    }
+
+    /* GRID DE DUAS COLUNAS */
+    .grid-two-columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    /* LINHA DO TEMPO (FORMAÇÃO) */
+    .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        position: relative;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 28px;
+        top: 10px;
+        bottom: 10px;
+        width: 2px;
+        background: var(--verde-leve);
+    }
+
+    .timeline-item {
+        display: flex;
+        gap: 25px;
+        position: relative;
+    }
+
+    .timeline-year {
+        font-weight: 700;
+        color: var(--verde);
+        background: var(--verde-leve);
+        padding: 4px 12px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        height: fit-content;
+        min-width: 65px;
+        text-align: center;
+        z-index: 2;
+    }
+
+    .timeline-content h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--texto-principal);
+        margin-bottom: 4px;
+    }
+
+    .timeline-content p {
+        font-size: 0.9rem;
+        color: var(--texto-secundario);
+    }
+
+    /* BADGES (EXPERIÊNCIAS) */
+    .badges-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .badge {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-left: 3px solid var(--verde2);
+        padding: 12px 20px;
+        border-radius: 6px 14px 14px 6px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--texto-secundario);
+        box-shadow: var(--sombra-sutil);
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+    }
+
+    .badge:hover {
+        border-color: var(--verde2);
+        background: var(--verde-leve);
+        color: var(--verde);
+        transform: translateY(-2px);
+    }
+
+    /* BOTÃO INTERATIVO (CTA) */
+    .action-banner {
+        background: linear-gradient(135deg, var(--verde), var(--verde2));
+        border-radius: 24px;
+        padding: 40px;
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+        box-shadow: 0 12px 24px rgba(11, 107, 47, 0.15);
+    }
+
+    .action-text h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .action-text p {
+        opacity: 0.9;
+        font-size: 1rem;
+    }
+
+    .btn-premium {
+        background: #fff;
+        color: var(--verde);
+        padding: 16px 32px;
+        border-radius: 14px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        white-space: nowrap;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .btn-premium:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* FOOTER */
+    footer {
+        margin-top: 60px;
+        font-size: 0.85rem;
+        color: var(--cinza-frio);
+    }
+
+    /* RESPONSIVIDADE COMPLETA */
+    @media (max-width: 1024px) {
+        .app-container {
+            flex-direction: column;
+        }
+
+        .sidebar {
+            width: 100%;
+            position: relative;
+            height: auto;
+            border-right: none;
+            border-bottom: 1px solid var(--borda);
+            padding: 40px 20px;
+        }
+
+        .avatar-wrapper {
+            max-width: 300px; /* Garante que não fique gigante em telas de celulares */
+        }
+
+        .main-content {
+            margin-left: 0;
+            padding: 40px 20px;
+        }
+
+        .grid-two-columns {
+            grid-template-columns: 1fr;
+        }
+
+        .action-banner {
+            flex-direction: column;
+            text-align: center;
+            padding: 30px 20px;
+        }
+    }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="profile-header">
+            <div class="avatar-wrapper">
+                <img src="img/fisiooo.png" alt="Melina">
+            </div>
+            <h1>Melina</h1>
+            <span class="tag-instituicao">UNESP Presidente Prudente</span>
+            <p>Estudante de Fisioterapia focada em Cuidados Neonatais e Terapia Intensiva Hospitalar.</p>
+        </div>
+
+        <div class="sidebar-contacts">
+            <a href="mailto:melina@email.com" class="contact-item">
+                <span class="icon">@</span>
+                <span>melina@email.com</span>
+            </a>
+            <a href="tel:0000000000" class="contact-item">
+                <span class="icon">✆</span>
+                <span>(00) 00000-0000</span>
+            </a>
+            <a href="https://instagram.com/fisioterapia.neonatal" target="_blank" class="contact-item">
+                <span class="icon">📸</span>
+                <span>@fisioterapia.neonatal</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        
+        <header class="hero-section">
+            <h2>Fisioterapia Neonatal & Terapia Intensiva</h2>
+            <p>Desenvolvendo competências clínicas voltadas ao suporte respiratório, proteção neurológica e ao desenvolvimento global do recém-nascido de alto risco.</p>
+        </header>
+
+        <section class="content-section grid-two-columns">
+            <div>
+                <h3 class="section-title">Perfil Profissional</h3>
+                <div class="premium-card">
+                    Acadêmica motivada com forte inclinação à assistência hospitalar crítica. Dedicada ao entendimento de protocolos de humanização em UTI Neonatal e aplicação precoce de condutas fisioterapêuticas.
+                </div>
+            </div>
+            <div>
+                <h3 class="section-title">Objetivo</h3>
+                <div class="premium-card">
+                    Inserção em programas de estágio hospitalar e posterior residência em saúde, visando atuação técnica em unidades de terapia intensiva neonatal e pediátrica.
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h3 class="section-title">Experiências & Diferenciais</h3>
+            <div class="badges-list">
+                <div class="badge">Observação Prática em UTI Neonatal (Hospital Regional)</div>
+                <div class="badge">Membro da Liga Acadêmica de Fisioterapia Hospitalar</div>
+                <div class="badge">Treinamento em Ventilação Mecânica Neonatal</div>
+                <div class="badge">Pesquisa em Fisioterapia Respiratória e Funcional</div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h3 class="section-title">Trajetória de Formação</h3>
+            <div class="premium-card" style="border-left: 4px solid var(--verde2);">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1º Ano</div>
+                        <div class="timeline-content">
+                            <h4>Fundamentação Científica</h4>
+                            <p>Domínio em Anatomia, Fisiologia Humana e bases da biofísica aplicadas.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2º Ano</div>
+                        <div class="timeline-content">
+                            <h4>Vivência Hospitalar Inicial</h4>
+                            <p>Introdução à semiologia clínica, patologias e contato inicial com a rotina de saúde pública.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">3º Ano</div>
+                        <div class="timeline-content">
+                            <h4>Prática Clínica Supervisionada</h4>
+                            <p>Avaliação, diagnóstico cinesiológico-funcional e atuação em ambulatórios e enfermarias.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">4º Ano</div>
+                        <div class="timeline-content">
+                            <h4>Imersão Crítica & UTI</h4>
+                            <p>Foco total em Terapia Intensiva Neonatal, atuação em alta complexidade e preparação para exames de residência.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="action-banner">
+                <div class="action-text">
+                    <h3>Procura uma estagiária ou colaboradora?</h3>
+                    <p>Estou disponível para novos projetos, acompanhamentos profissionais e estágios na área.</p>
+                </div>
+                <a href="mailto:melina@email.com" class="btn-premium">Enviar Proposta</a>
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2026 Melina • Portfólio Profissional de Fisioterapia • Presidente Prudente - SP
+        </footer>
+    </main>
+
+</div>
+
+</body>
+</html>
